@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>VEX-1 CONTROL | DAN Robotics</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">A</div>
+      <div>
+        <p class="eyebrow">DAN ROBOTICS</p>
+        <h1>VEX-1 CONTROL</h1>
+        <p class="sub">MARK II SYSTEM</p>
+      </div>
+    </header>
+
+    <section class="panel connection">
+      <div class="panel-heading">
+        <div><span class="eyebrow">ENLACE INALÁMBRICO</span><h2>Bluetooth clásico</h2></div>
+        <span id="statusDot" class="dot"></span>
+      </div>
+      <p id="connectionStatus" class="status">Desconectado</p>
+      <button id="connectBtn" class="primary">BUSCAR Y CONECTAR VEX-1</button>
+      <button id="disconnectBtn" class="secondary" disabled>DESCONECTAR</button>
+      <p class="hint">El ESP32 debe estar encendido y anunciarse como VEX-1-MARK-II.</p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">CONTROL PRINCIPAL</span>
+      <h2>Comandos del sistema</h2>
+      <div class="button-grid">
+        <button data-command="OJOS ON">OJOS ON</button>
+        <button data-command="OJOS OFF">OJOS OFF</button>
+        <button data-command="AUTO ON">MODO AUTO</button>
+        <button data-command="AUTO OFF">MODO MANUAL</button>
+        <button data-command="ALARMA">ALARMA</button>
+        <button data-command="SILENCIO">SILENCIO</button>
+      </div>
+      <button data-command="TODO ON" class="wide primary">ENCENDER TODO</button>
+      <button data-command="TODO OFF" class="wide danger">APAGAR TODO</button>
+      <button data-command="ESTADO" class="wide secondary">ACTUALIZAR ESTADO</button>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">TELEMETRÍA EN VIVO</span>
+      <h2>Sensores VEX-1</h2>
+      <div class="sensor-grid">
+        <article class="sensor"><span>MOVIMIENTO</span><strong id="motion">--</strong></article>
+        <article class="sensor"><span>ILUMINACIÓN</span><strong id="light">--</strong></article>
+        <article class="sensor"><span>TEMPERATURA</span><strong id="temperature">-- °C</strong></article>
+        <article class="sensor"><span>HUMEDAD</span><strong id="humidity">-- %</strong></article>
+        <article class="sensor"><span>MODO</span><strong id="mode">--</strong></article>
+        <article class="sensor"><span>OJOS / ALARMA</span><strong id="outputs">-- / --</strong></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><span class="eyebrow">CONSOLA</span><h2>Registro de actividad</h2></div><button id="clearLog" class="tiny">LIMPIAR</button></div>
+      <pre id="log" aria-live="polite">Sistema preparado. Conecta VEX-1 para comenzar.</pre>
+    </section>
+    <footer>DAN ROBOTICS · VEX-1 MARK II</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

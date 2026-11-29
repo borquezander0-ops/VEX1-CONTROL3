@@ -1,0 +1,6 @@
+{
+  "appId": "com.danrobotics.vex1control",
+  "appName": "VEX-1 CONTROL",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
